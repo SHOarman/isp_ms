@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="MS SJ ENTERPRISE - Internet Service Provider | Ukhiya, Cox's Bazar">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="MS SJ ENTERPRISE">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>MS SJ ENTERPRISE | ISP</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #FDFBFB;
+    }
+
+    #web-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #FAF6F6 0%, #F4DFDF 100%);
+      z-index: 9999;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #web-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Real-time 4-step Wi-Fi connecting animation: 1 -> 2 -> 3 -> 4 */
+    .wifi-svg {
+      width: 92px;
+      height: 74px;
+    }
+
+    .wifi-bar {
+      opacity: 0.16;
+      transform-origin: 50px 68px;
+      will-change: opacity, transform;
+    }
+
+    .bar-1 { animation: wifiBar1 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .bar-2 { animation: wifiBar2 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .bar-3 { animation: wifiBar3 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .bar-4 { animation: wifiBar4 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+    @keyframes wifiBar1 {
+      0%   { opacity: 0.25; transform: scale(0.95); }
+      15%  { opacity: 1;    transform: scale(1.04); }
+      80%  { opacity: 1;    transform: scale(1); }
+      100% { opacity: 0.25; transform: scale(0.95); }
+    }
+
+    @keyframes wifiBar2 {
+      0%, 18%  { opacity: 0.16; transform: scale(0.96); }
+      35%      { opacity: 1;    transform: scale(1.03); }
+      82%      { opacity: 1;    transform: scale(1); }
+      100%     { opacity: 0.16; transform: scale(0.96); }
+    }
+
+    @keyframes wifiBar3 {
+      0%, 38%  { opacity: 0.16; transform: scale(0.97); }
+      55%      { opacity: 1;    transform: scale(1.03); }
+      84%      { opacity: 1;    transform: scale(1); }
+      100%     { opacity: 0.16; transform: scale(0.97); }
+    }
+
+    @keyframes wifiBar4 {
+      0%, 58%  { opacity: 0.16; transform: scale(0.98); }
+      75%      { opacity: 1;    transform: scale(1.03); }
+      88%      { opacity: 1;    transform: scale(1); }
+      100%     { opacity: 0.16; transform: scale(0.98); }
+    }
+  </style>
+</head>
+<body>
+  <div id="web-loader">
+    <svg class="wifi-svg" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle class="wifi-bar bar-1" cx="50" cy="68" r="6" fill="#C46D6E"/>
+      <path class="wifi-bar bar-2" d="M35 53C43.5 45.5 56.5 45.5 65 53" stroke="#C46D6E" stroke-width="7.5" stroke-linecap="round"/>
+      <path class="wifi-bar bar-3" d="M22 39C37.5 25 62.5 25 78 39" stroke="#C46D6E" stroke-width="7.5" stroke-linecap="round"/>
+      <path class="wifi-bar bar-4" d="M9 24C31.5 4 68.5 4 91 24" stroke="#C46D6E" stroke-width="7.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      const loader = document.getElementById('web-loader');
+      if (loader) {
+        loader.classList.add('hidden');
+        setTimeout(() => loader.remove(), 380);
+      }
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
