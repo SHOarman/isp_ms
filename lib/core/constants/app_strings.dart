@@ -25,14 +25,16 @@ class AppStrings {
 
   static List<String> defaultFeatures(bool isBn) => isBn
       ? const [
-          '২৪/৭ সাপোর্ট',
-          'স্থিতিশীল সংযোগ',
-          'বাসা ব্যবহারের জন্য উপযোগী',
+          'সেরা ও দ্রুত সেবা',
+          'ভালো মানের ইন্টারনেট',
+          'দ্রুত ও নির্ভরযোগ্য সার্ভিস',
+          'দামের সঙ্গে ৫% ভ্যাট অন্তর্ভুক্ত',
         ]
       : const [
-          '24/7 Support',
-          'Stable Connection',
-          'Ideal for Home Use',
+          'Best & Fast Service',
+          'Good Quality Internet',
+          'Fast & Reliable Service',
+          'Price includes 5% VAT',
         ];
 
   static String addressTitle(bool isBn) => isBn ? 'ঠিকানা' : 'Address';
