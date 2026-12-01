@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:isp_ms/core/constants/app_assets.dart';
 import 'package:isp_ms/core/constants/app_colors.dart';
 import 'package:isp_ms/core/constants/app_strings.dart';
+import 'package:isp_ms/general_widget/animated_router_illustration.dart';
 import 'package:isp_ms/general_widget/primary_button.dart';
 import 'package:isp_ms/utils/responsive.dart';
 
@@ -56,12 +56,8 @@ class HeroSection extends StatelessWidget {
                             onViewPackagesTap: onViewPackagesTap,
                           ),
                           const SizedBox(height: 28),
-                          Center(
-                            child: Image.asset(
-                              AppAssets.routerIcon,
-                              height: 190,
-                              fit: BoxFit.contain,
-                            ),
+                          const Center(
+                            child: AnimatedRouterIllustration(height: 190),
                           ),
                         ],
                       )
@@ -76,14 +72,10 @@ class HeroSection extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 32),
-                          Expanded(
+                          const Expanded(
                             flex: 4,
                             child: Center(
-                              child: Image.asset(
-                                AppAssets.routerIcon,
-                                height: 230,
-                                fit: BoxFit.contain,
-                              ),
+                              child: AnimatedRouterIllustration(height: 230),
                             ),
                           ),
                         ],

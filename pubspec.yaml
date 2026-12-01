@@ -62,7 +62,6 @@ flutter:
 
   assets:
     - assets/icon/
-    - assets/backround/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

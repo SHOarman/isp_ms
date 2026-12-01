@@ -19,6 +19,18 @@
   <title>MS SJ ENTERPRISE | ISP</title>
   <link rel="manifest" href="manifest.json">
 
+  <!-- Preconnect to font and Flutter CanvasKit CDNs to avoid DNS/TLS stalls -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+
+  <!-- Start downloading Flutter bootstrap and main bundle in parallel -->
+  <link rel="preload" href="flutter_bootstrap.js" as="script">
+  <link rel="preload" href="main.dart.js" as="script">
+
+  <!-- Load Hind Siliguri with font-display: swap before Dart initializes -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     html, body {
       margin: 0;
@@ -35,7 +47,7 @@
       justify-content: center;
       background: linear-gradient(135deg, #FAF6F6 0%, #F4DFDF 100%);
       z-index: 9999;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
     }
 
     #web-loader.hidden {
@@ -104,7 +116,7 @@
       const loader = document.getElementById('web-loader');
       if (loader) {
         loader.classList.add('hidden');
-        setTimeout(() => loader.remove(), 380);
+        setTimeout(() => loader.remove(), 200);
       }
     });
   </script>
