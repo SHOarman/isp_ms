@@ -19,6 +19,7 @@ class _AnimatedRouterIllustrationState extends State<AnimatedRouterIllustration>
     with TickerProviderStateMixin {
   late final AnimationController _ledController;
   late final AnimationController _wifiController;
+  late final AnimationController _floatController;
 
   @override
   void initState() {
@@ -31,12 +32,17 @@ class _AnimatedRouterIllustrationState extends State<AnimatedRouterIllustration>
       vsync: this,
       duration: const Duration(milliseconds: 1050),
     )..repeat();
+    _floatController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1800),
+    )..repeat(reverse: true);
   }
 
   @override
   void dispose() {
     _ledController.dispose();
     _wifiController.dispose();
+    _floatController.dispose();
     super.dispose();
   }
 
@@ -47,13 +53,19 @@ class _AnimatedRouterIllustrationState extends State<AnimatedRouterIllustration>
 
     return RepaintBoundary(
       child: AnimatedBuilder(
-        animation: Listenable.merge([_ledController, _wifiController]),
+        animation: Listenable.merge([
+          _ledController,
+          _wifiController,
+          _floatController,
+        ]),
         builder: (context, _) {
+          final floatT = Curves.easeInOut.transform(_floatController.value);
           return CustomPaint(
             size: Size(width, widget.height),
             painter: _RouterPainter(
               ledProgress: _ledController.value,
               wifiProgress: _wifiController.value,
+              floatProgress: floatT,
             ),
           );
         },
@@ -65,10 +77,12 @@ class _AnimatedRouterIllustrationState extends State<AnimatedRouterIllustration>
 class _RouterPainter extends CustomPainter {
   final double ledProgress;
   final double wifiProgress;
+  final double floatProgress;
 
   _RouterPainter({
     required this.ledProgress,
     required this.wifiProgress,
+    required this.floatProgress,
   });
 
   static const Color _accentRose = Color(0xFFC96E73);
@@ -114,6 +128,23 @@ class _RouterPainter extends CustomPainter {
 
     canvas.save();
     canvas.scale(scaleX, scaleY);
+
+    // Ground shadow line stays grounded while router floats up and down
+    final shadowInset = 18.0 * (1.0 - floatProgress);
+    final groundPaint = Paint()
+      ..color = _groundLine.withValues(alpha: 0.6 + 0.4 * floatProgress)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(
+      Offset(78 + shadowInset, 291),
+      Offset(402 - shadowInset, 291),
+      groundPaint,
+    );
+
+    // Smooth vertical floating motion (-12 to +4 in viewBox units)
+    final floatDy = -12.0 + (16.0 * floatProgress);
+    canvas.translate(0, floatDy);
 
     // Antennas
     final antennaPaint = Paint()
@@ -195,14 +226,6 @@ class _RouterPainter extends CustomPainter {
     canvas.drawLine(const Offset(106, 262), const Offset(106, 279), feetPaint);
     canvas.drawLine(const Offset(374, 262), const Offset(374, 279), feetPaint);
 
-    // Ground shadow line
-    final groundPaint = Paint()
-      ..color = _groundLine
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 6
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(const Offset(78, 287), const Offset(402, 287), groundPaint);
-
     // Three green status LEDs with staggered on/off blinking
     final ledIntensities = [
       // LED 1 (Power): steady on with brief off-blink
@@ -237,5 +260,6 @@ class _RouterPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _RouterPainter oldDelegate) =>
       oldDelegate.ledProgress != ledProgress ||
-      oldDelegate.wifiProgress != wifiProgress;
+      oldDelegate.wifiProgress != wifiProgress ||
+      oldDelegate.floatProgress != floatProgress;
 }
