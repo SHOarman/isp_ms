@@ -21,13 +21,6 @@ class PackagesData {
       headerColor: Color(0xFFB56B6B),
     ),
     InternetPackageModel(
-      nameBn: 'লাইট প্ল্যান',
-      nameEn: 'Lite Plan',
-      speedMbps: 36,
-      priceFormatted: '৳840',
-      headerColor: Color(0xFFD0756A),
-    ),
-    InternetPackageModel(
       nameBn: 'বেসিক প্ল্যান',
       nameEn: 'Basic Plan',
       speedMbps: 50,

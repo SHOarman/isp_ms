@@ -24,7 +24,6 @@ A responsive Flutter Web landing page for **MS SJ ENTERPRISE**, an Internet Serv
 | :--- | :--- | :---: | :---: |
 | স্টার্টার প্ল্যান | Starter Plan | 20 Mbps | ৳520/month |
 | ইকোনমি প্ল্যান | Economy Plan | 35 Mbps | ৳730/month |
-| লাইট প্ল্যান | Lite Plan | 36 Mbps | ৳840/month |
 | বেসিক প্ল্যান | Basic Plan | 50 Mbps | ৳1,050/month |
 | স্ট্যান্ডার্ড প্ল্যান | Standard Plan | 60 Mbps | ৳1,570/month |
 | অ্যাডভান্স প্ল্যান | Advance Plan | 70 Mbps | ৳2,100/month |
